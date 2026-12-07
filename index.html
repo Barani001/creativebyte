@@ -1545,6 +1545,125 @@ footer a:hover {
     padding: 1.4rem;
   }
 }
+
+
+/* ===== Responsive layout refinement: mobile, tablet and desktop ===== */
+img, video, iframe { max-width: 100%; }
+body { min-width: 320px; }
+.section, .featured-poster-section { width: 100%; }
+
+/* Large laptop and desktop */
+@media (min-width: 1200px) {
+  nav { padding-left: max(6%, calc((100vw - 1320px) / 2)); padding-right: max(6%, calc((100vw - 1320px) / 2)); }
+  .hero { max-width: 1100px; }
+  .section, .featured-poster-section { max-width: 1320px; }
+  .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tablet and compact laptop */
+@media (min-width: 621px) and (max-width: 960px) {
+  nav { gap: 1rem; flex-wrap: wrap; }
+  .nav-links { flex: 1 1 100%; order: 3; max-width: 100%; justify-content: center; padding: .25rem 0; }
+  nav > .btn { margin-left: auto; }
+  .service-grid, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing-grid, .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing-grid > :last-child { grid-column: 1 / -1; }
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured-poster-banner { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 1.5rem; }
+  .poster-image-wrapper { height: 390px; }
+  .calculator-form-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding: 4.5rem 5%; }
+}
+
+/* Mobile */
+@media (max-width: 620px) {
+  html { scroll-padding-top: 115px; }
+  nav { padding: .75rem 4%; flex-wrap: wrap; gap: .55rem; }
+  .logo { font-size: 1.15rem; gap: .45rem; }
+  .logo img { width: 34px; height: 34px; }
+  .nav-links {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    gap: .35rem;
+    padding: .25rem 0 .1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { display: block; padding: .35rem .5rem; font-size: .76rem; }
+  nav > .btn { display: none; }
+  .hero { padding: 4rem 1rem 2.8rem; }
+  .hero h1 { font-size: clamp(2.15rem, 9vw, 3.1rem); line-height: 1.12; }
+  .hero p { font-size: .98rem; }
+  .hero-ring { width: min(300px, 85vw); height: min(300px, 85vw); top: 25px; }
+  .hero-actions { gap: .7rem; }
+  .hero-actions .btn { width: 100%; }
+  .hero-metrics { gap: 1.1rem; margin-top: 2.3rem; padding-top: 1.4rem; }
+  .metric-item { flex: 1 1 28%; min-width: 90px; }
+  .metric-item strong { font-size: 1.25rem; }
+  .metric-item span { font-size: .66rem; }
+  .marquee-track { gap: 1.4rem; }
+  .marquee-track span { font-size: .75rem; }
+  .featured-poster-section { padding: 2.5rem 4% 1rem; }
+  .featured-poster-banner { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 1.25rem; border-radius: 20px; }
+  .poster-showcase-content h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .poster-showcase-content p { font-size: .92rem; }
+  .poster-features { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .poster-image-wrapper { height: auto; min-height: 240px; max-height: 380px; aspect-ratio: 4 / 5; }
+  .poster-image-wrapper img { object-fit: contain; }
+  .section { padding: 3.5rem 4%; }
+  .section-title { margin-bottom: 2rem; }
+  .section-title h2 { font-size: clamp(1.8rem, 8vw, 2.35rem); }
+  .section-title p { font-size: .92rem; }
+  .filter-bar { gap: .5rem; margin-bottom: 1.8rem; }
+  .filter-btn { padding: .55rem .9rem; font-size: .78rem; }
+  .portfolio-grid, .service-grid, .process-grid, .pricing-grid, .testimonial-grid,
+  .about-grid, .calculator-form-container { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-grid { gap: 1rem; }
+  .portfolio-preview { height: auto; min-height: 190px; aspect-ratio: 16 / 9; }
+  .portfolio-info { padding: 1.2rem; }
+  .service-grid, .process-grid { gap: .9rem; }
+  .service-card, .process-step { padding: 1.35rem; }
+  .about-grid { gap: 1.5rem; }
+  .about-stats > div { padding: 1.1rem; grid-template-columns: 48px minmax(0, 1fr); }
+  .pricing-grid, .testimonial-grid { gap: 1rem; }
+  .pricing-grid > :last-child { grid-column: auto; }
+  .price-card, .testimonial-card { padding: 1.35rem; }
+  .contact-panel { padding: 1.4rem; gap: 1.3rem; border-radius: 20px; }
+  .contact-actions { width: 100%; min-width: 0; }
+  .contact-links { gap: .8rem; overflow-wrap: anywhere; }
+  .calc-card, .form-card { padding: 1.2rem; min-width: 0; }
+  .option-label { gap: .6rem; padding: .8rem; font-size: .82rem; }
+  .option-price { white-space: nowrap; font-size: .78rem; }
+  .estimate-amount { font-size: 2.1rem; }
+  .form-control { font-size: 16px; } /* prevents automatic zoom on iPhone */
+  .modal-overlay { padding: .6rem; }
+  .modal-content { max-height: 94dvh; border-radius: 16px; }
+  .modal-media-container { height: 55dvh; }
+  .modal-details { padding: 1rem; }
+  footer { padding: 2rem 1rem; }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+  .logo { font-size: 1.02rem; }
+  .nav-links a { font-size: .7rem; padding-left: .4rem; padding-right: .4rem; }
+  .hero { padding-left: .85rem; padding-right: .85rem; }
+  .badge { font-size: .68rem; padding: .35rem .75rem; }
+  .section { padding-left: 3.5%; padding-right: 3.5%; }
+  .filter-btn { padding: .5rem .7rem; font-size: .73rem; }
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
